@@ -3,6 +3,16 @@ target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+node_modules/
+.pnpm-store/
+.env
+.env.*
+!.env.example
+app.log
+error.log
+.agent/
+.gemini/
+.idea/
 
 ### STS ###
 .apt_generated

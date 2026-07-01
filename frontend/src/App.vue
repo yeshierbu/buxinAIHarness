@@ -591,6 +591,10 @@ onMounted(() => {
 const current = computed(
   () => conversations.value.find((c) => c.id === currentId.value) ?? null,
 );
+const pdfReady = computed(() => {
+  if (current.value?.mode !== "pdf") return true;
+  return current.value.pdfUploaded || !!pdfFile.value;
+});
 const sortedConversations = computed(() =>
   [...conversations.value].sort((a, b) => b.updatedAt - a.updatedAt),
 );
@@ -760,6 +764,8 @@ function handleFileChange(e: Event) {
 
 function clearFile() {
   pdfFile.value = null;
+  const input = document.querySelector(".ds-file-input") as HTMLInputElement | null;
+  if (input) input.value = "";
 }
 
 watch(conversations, () => saveState(conversations.value), { deep: true });
@@ -1200,7 +1206,13 @@ watch(conversations, () => saveState(conversations.value), { deep: true });
             class="ds-upload"
             @click="($refs.fileInput as HTMLInputElement)?.click()"
           >
-            {{ pdfFile ? pdfFile.name : "上传PDF" }}
+            {{
+              pdfFile
+                ? pdfFile.name
+                : current?.pdfUploaded
+                  ? "更换PDF"
+                  : "上传PDF"
+            }}
           </button>
           <input
             ref="fileInput"
@@ -1315,23 +1327,17 @@ watch(conversations, () => saveState(conversations.value), { deep: true });
         <textarea
           v-model="prompt"
           class="ds-textarea"
-          :placeholder="
-            current.mode === 'pdf' && !pdfFile
-              ? '请先上传PDF文件'
-              : '输入消息...'
-          "
+          :placeholder="current.mode === 'pdf' && !pdfReady ? '请先上传PDF文件' : '输入消息...'"
           rows="1"
           @keydown.enter.meta="send"
           @keydown.enter.ctrl="send"
-          :disabled="loading || (current.mode === 'pdf' && !pdfFile)"
+          :disabled="loading || !pdfReady"
         ></textarea>
         <div class="ds-actions">
           <button v-if="loading" class="ds-btn" @click="cancel">取消</button>
           <button
             class="ds-send"
-            :disabled="
-              !prompt.trim() || loading || (current.mode === 'pdf' && !pdfFile)
-            "
+            :disabled="!prompt.trim() || loading || !pdfReady"
             @click="send"
           >
             <span class="send-icon"></span>

@@ -1,0 +1,30 @@
+{
+  "name": "springai",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@11.6.0",
+  "description": "基于 Spring AI + Vue 3 的多模态 AI 应用",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "./mvnw spring-boot:run",
+    "dev:frontend": "node scripts/frontend-bin.mjs vite",
+    "build": "pnpm build:frontend && pnpm build:backend",
+    "build:backend": "./mvnw compile",
+    "build:frontend": "node scripts/frontend-bin.mjs vite build",
+    "typecheck": "node scripts/frontend-bin.mjs vue-tsc --noEmit",
+    "lint": "node scripts/validate-task-rules.mjs && node scripts/env-check.mjs validate",
+    "test": "pnpm test:backend && node --test scripts/*.test.mjs",
+    "test:backend": "./mvnw test",
+    "verify": "node scripts/verify.mjs",
+    "verify:preflight": "node scripts/verify.mjs preflight",
+    "verify:health": "node scripts/verify.mjs health"
+  },
+  "keywords": [
+    "spring-ai",
+    "vue",
+    "ai",
+    "chatpdf"
+  ],
+  "author": "",
+  "license": "ISC"
+}

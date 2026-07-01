@@ -30,4 +30,4 @@ spring:
 logging:
   level:
     org.springframework.ai: debug
-    com.erbu: debug
+    org.erbu: debug

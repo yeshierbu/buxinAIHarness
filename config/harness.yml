@@ -1,0 +1,29 @@
+# Harness 项目级配置
+# 控制工作流行为、门控阈值、部署模式等
+
+version: "1.6"
+
+# 走查环境设置
+walkthrough_env: "development"  # 可选: development | test
+
+# 门控阈值配置
+gates:
+  quality_threshold: 95  # 质量评分最低阈值（默认 95）
+  test_coverage: 80      # 测试覆盖率最低要求
+
+# UI 配置
+ui:
+  level: L2  # UI 对比级别: L2 | L3
+  required: false  # 是否要求 UI 原型对照
+
+# 构建模式
+build:
+  mode: "local"  # local | docker | cloud-native
+
+# 部署模式
+deploy:
+  mode: "local"  # local | docker-compose | k8s
+
+# 监控配置
+observability:
+  enabled: false  # 是否启用线上观测

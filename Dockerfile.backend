@@ -1,0 +1,24 @@
+# 后端 Dockerfile
+FROM eclipse-temurin:17-jdk
+
+WORKDIR /app
+
+# 复制 Maven Wrapper 和 pom.xml
+COPY mvnw ./
+COPY .mvn ./.mvn
+COPY pom.xml ./
+
+# 下载依赖
+RUN chmod +x mvnw && ./mvnw dependency:go-offline -B
+
+# 复制源代码
+COPY src ./src
+
+# 构建应用
+RUN ./mvnw clean package -DskipTests
+
+# 暴露端口
+EXPOSE 8080
+
+# 运行应用
+ENTRYPOINT ["java", "-jar", "target/springai-0.0.1-SNAPSHOT.jar"]

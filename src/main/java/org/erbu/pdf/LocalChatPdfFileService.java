@@ -16,13 +16,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
-import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -108,7 +105,7 @@ public class LocalChatPdfFileService implements ChatPdfFileService {
                 simpleVectorStore.save(VECTOR_FILE.toFile());
             }
         } catch (IOException e) {
-            // 进程退出阶段失败不影响主流程
+            log.warn("ChatPDF 本地存储持久化失败: {}", e.getMessage(), e);
         }
     }
 
@@ -132,4 +129,3 @@ public class LocalChatPdfFileService implements ChatPdfFileService {
         Files.createDirectories(PDF_DIR);
     }
 }
-

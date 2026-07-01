@@ -1,0 +1,57 @@
+version: 1
+promote_strategy: manual
+train_schedule: "0 17 * * 1-5"
+
+build:
+  image_repo: "springai"
+  default_platform: "linux/arm64"
+  artifact_dir: ".harness/images"
+  targets:
+    backend:
+      dockerfile: "Dockerfile.backend"
+      context: "."
+
+environments:
+  development:
+    enabled: true
+    app_url: "http://localhost:8080"
+    web_url: "http://localhost:5173"
+    compose_file: "deploy/development/docker-compose.yml"
+
+  test:
+    enabled: false
+    deploy_target: "ssh://test@example.com"
+    remote_workdir: "/srv/springai/test"
+    compose_file: "deploy/test/docker-compose.yml"
+    remote_compose_file: "deploy/test/docker-compose.yml"
+    remote_runtime_env_file: "deploy/test/runtime.env"
+    health_url: "http://test.example.com/health"
+    secrets_source: ".harness/secrets/test.sh"
+    resolved_secrets:
+      - TEST_DEPLOY_USER
+      - TEST_DEPLOY_HOST
+      - TEST_DEPLOY_PORT
+      - TEST_DEPLOY_WORKDIR
+      - TEST_API_BASE_URL
+
+  prod:
+    enabled: false
+    deploy_target: "ssh://prod@example.com"
+    remote_workdir: "/srv/springai/prod"
+    compose_file: "deploy/prod/docker-compose.yml"
+    remote_compose_file: "deploy/prod/docker-compose.yml"
+    remote_runtime_env_file: "deploy/prod/runtime.env"
+    health_url: "https://api.example.com/health"
+    secrets_source: ".harness/secrets/prod.sh"
+    health_window_minutes: 15
+    rollback_strategy: "manual"
+    rollback_thresholds:
+      error_rate_5xx: 0.05
+      p95_latency_ms: 2000
+      cpu_saturation: 0.85
+    resolved_secrets:
+      - PROD_DEPLOY_USER
+      - PROD_DEPLOY_HOST
+      - PROD_DEPLOY_PORT
+      - PROD_DEPLOY_WORKDIR
+      - PROD_API_BASE_URL
